@@ -1,0 +1,51 @@
+#include <bits/stdc++.h>
+#define ll long long int
+using namespace std;
+
+struct Edge {
+    int u,v,c;
+};
+
+void solve() {
+    int N,M; cin>>N>>M;
+    vector<Edge> edges(M);
+    for(int i=0;i<M;i++) {
+        cin>>edges[i].u>>edges[i].v>>edges[i].c;
+    }
+    sort(edges.begin(),edges.end(),[](Edge a, Edge b) {
+        return a.c<b.c;
+    });
+    vector<ll> dp(N+1,0),npu(M),npv(M);
+
+    ll ans=0;
+    for(int st=0,end=0;end<M;) {
+        while (end<M && edges[st].c==edges[end].c) {
+            end++;
+        }
+        for (int i=st;i<end;i++) {
+            int U=edges[i].u,V=edges[i].v,C=edges[i].c;
+            npu[i] = dp[V]+C;
+            npv[i] = dp[U]+C;
+            ans = max(ans,max(npu[i],npv[i]));
+        }
+        for (int i=st;i<end;i++) {
+            int U=edges[i].u,V=edges[i].v,C=edges[i].c;
+            dp[U] = max(dp[U],npu[i]);
+            dp[V] = max(dp[V],npv[i]);
+        }
+        st=end;
+    }
+    cout<<ans<<endl;
+}
+
+
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int T = 1;
+    cin >> T;
+    while(T--) {
+        solve();
+    }
+}
