@@ -1,0 +1,35 @@
+#include <bits/stdc++.h>
+#define ll long long int
+using namespace std;
+
+int main() {
+    int n; cin >> n;
+    vector<pair<int,ll>> Mons(n);
+    for(int i=0;i<n;i++) {
+        int x, y;
+        cin >> x >> y;
+        Mons[i]=make_pair(x,y);
+    }
+    vector<ll> dp(6001,9e12L);
+    dp[0]=0;
+    dp[1]=0;
+    int maxlevel=1;
+    for (int i=0; i <n-1; i++) {
+        int cml= Mons[i].first;
+
+        if (cml>maxlevel) continue;
+        for (int level=maxlevel;level>=cml;level--) {
+            ll curr=dp[level]+Mons[i].second;
+            dp[level+1]=min(dp[level+1],curr);
+        }
+        maxlevel++;
+    }
+    int needed=Mons[n-1].first;
+    if (maxlevel>=needed) {
+        cout<<dp[needed]+Mons[n-1].second;
+    }
+    else {
+        cout<<"-1";
+    }
+    return 0;
+}
