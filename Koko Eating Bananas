@@ -1,0 +1,29 @@
+class Solution {
+public:
+    int find(vector<int>& piles, int mid,int h){
+        long hrs=0;
+        for(int i:piles){
+            hrs+=(i-1)/mid+1;
+        }
+        return hrs<=h;
+    }
+    int minEatingSpeed(vector<int>& piles, int h) {
+        int n=piles.size();
+        int mn=1,mx=0;
+        for(int i:piles){
+            mx=max(i,mx);
+        } 
+        int ans=mx;           
+        while(mn<mx){
+            int mid=mn+(mx-mn)/2;
+            if(find(piles,mid,h)){
+                ans=mid;
+                mx=mid;
+            }
+            else{
+                mn=mid+1;
+            }
+        }
+        return ans;
+    }
+};
